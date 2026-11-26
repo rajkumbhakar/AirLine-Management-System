@@ -1,133 +1,287 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.File;
 
 public class AddCustomer extends JFrame implements ActionListener {
+
     JTextField tfname, tfphone, tfaddress, tfaadhar, tfnationality;
     JRadioButton rbmale, rbfemale;
+    JButton save;
 
-    public AddCustomer(){
-        getContentPane().setBackground(Color.WHITE);
-        setLayout(null);
+    public AddCustomer() {
 
-        JLabel heading = new JLabel("ADD CUSTOMER DETAILS");
-        heading.setBounds(250, 20, 500, 35);
-        heading.setFont(new Font("Tahoma", Font.PLAIN, 32));
-        heading.setForeground(Color.BLUE);
-        add(heading);
+        setTitle("Air India - Add Passenger");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setSize(1100, 720);
+        setLocationRelativeTo(null);
 
-        JLabel lblname = new JLabel("Name");
-        lblname.setBounds(60, 80, 150, 25);
-        lblname.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lblname);
+        // Background
+        BackgroundPanel background = new BackgroundPanel();
+        background.setLayout(null);
+        setContentPane(background);
 
-        tfname = new JTextField();
-        tfname.setBounds(220, 80, 150,25);
-        add(tfname);
+        // Header
+        JLabel logo = new JLabel("AIR INDIA");
+        logo.setBounds(70, 25, 250, 40);
+        logo.setFont(new Font("Arial", Font.BOLD, 30));
+        logo.setForeground(new Color(190, 25, 55));
+        background.add(logo);
 
-        JLabel lblnationality = new JLabel("Nationality");
-        lblnationality.setBounds(60, 130, 150, 25);
-        lblnationality.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lblnationality);
+        JLabel heading = new JLabel("ADD PASSENGER DETAILS");
+        heading.setBounds(70, 75, 600, 45);
+        heading.setFont(new Font("Arial", Font.BOLD, 30));
+        heading.setForeground(new Color(8, 39, 83));
+        background.add(heading);
 
-        tfnationality = new JTextField();
-        tfnationality.setBounds(220, 130, 150,25);
-        add(tfnationality);
+        JLabel subtitle = new JLabel(
+                "Enter passenger information to continue"
+        );
+        subtitle.setBounds(75, 120, 500, 25);
+        subtitle.setFont(new Font("Arial", Font.PLAIN, 16));
+        subtitle.setForeground(new Color(50, 65, 85));
+        background.add(subtitle);
 
-        JLabel lblaadhar = new JLabel("Aadhar");
-        lblaadhar.setBounds(60, 180, 150, 25);
-        lblaadhar.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lblaadhar);
+        // Form panel
+        JPanel form = new JPanel();
+        form.setLayout(null);
+        form.setOpaque(false);
+        form.setBounds(55, 165, 610, 455);
+        background.add(form);
 
-        tfaadhar = new JTextField();
-        tfaadhar.setBounds(220, 180, 150,25);
-        add(tfaadhar);
+        // Name
+        addLabel(form, "Full Name", 25, 25);
+        tfname = addField(form, 220, 25);
 
-        JLabel lbladdress = new JLabel("Address");
-        lbladdress.setBounds(60, 220, 150, 25);
-        lbladdress.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lbladdress);
+        // Nationality
+        addLabel(form, "Nationality", 25, 85);
+        tfnationality = addField(form, 220, 85);
 
-        tfaddress = new JTextField();
-        tfaddress.setBounds(220, 220, 150,25);
-        add(tfaddress);
+        // Aadhaar
+        addLabel(form, "Aadhaar Number", 25, 145);
+        tfaadhar = addField(form, 220, 145);
 
-        JLabel lblphone = new JLabel("Mobile Number");
-        lblphone.setBounds(60, 270, 150, 25);
-        lblphone.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lblphone);
+        // Address
+        addLabel(form, "Address", 25, 205);
+        tfaddress = addField(form, 220, 205);
 
-        tfphone = new JTextField();
-        tfphone.setBounds(220, 270, 150,25);
-        add(tfphone);
+        // Mobile
+        addLabel(form, "Mobile Number", 25, 265);
+        tfphone = addField(form, 220, 265);
 
-        JLabel lblgender = new JLabel("Gender");
-        lblgender.setBounds(60, 320, 150, 25);
-        lblgender.setFont(new Font("Tahoma", Font.PLAIN, 18));
-        add(lblgender);
-
-        ButtonGroup gendergroup = new ButtonGroup();
+        // Gender
+        addLabel(form, "Gender", 25, 325);
 
         rbmale = new JRadioButton("Male");
-        rbmale.setBounds(220, 320, 70, 25);
-        rbmale.setBackground(Color.white);
-        add(rbmale);
+        rbmale.setBounds(220, 325, 100, 35);
+        styleRadio(rbmale);
+        form.add(rbmale);
 
         rbfemale = new JRadioButton("Female");
-        rbfemale.setBounds(300, 320, 70, 25);
-        rbfemale.setBackground(Color.white);
-        add(rbfemale);
+        rbfemale.setBounds(330, 325, 120, 35);
+        styleRadio(rbfemale);
+        form.add(rbfemale);
 
-        gendergroup.add(rbmale);
-        gendergroup.add(rbfemale);
+        ButtonGroup genderGroup = new ButtonGroup();
+        genderGroup.add(rbmale);
+        genderGroup.add(rbfemale);
 
-        JButton save = new JButton("Save");
-        save.setBackground(Color.BLACK);
-        save.setForeground(Color.white);
-        save.setBounds(220, 380, 150, 30);
+        // Save button
+        save = new JButton("SAVE PASSENGER");
+        save.setBounds(220, 390, 230, 45);
+        save.setFont(new Font("Arial", Font.BOLD, 16));
+        save.setBackground(new Color(8, 39, 83));
+        save.setForeground(Color.WHITE);
+        save.setFocusPainted(false);
+        save.setBorderPainted(false);
+        save.setCursor(new Cursor(Cursor.HAND_CURSOR));
         save.addActionListener(this);
-        add(save);
+        form.add(save);
 
-        ImageIcon image = new ImageIcon("C:/Users/Victous/IdeaProjects/AirlineManagementSystem/src/main/java/icons/emp.png");
-        JLabel lblimage = new JLabel(image);
-        lblimage.setBounds(450, 80, 280, 400);
-        add(lblimage);
+        // Passenger illustration
+        JLabel passengerImage = new JLabel();
+        passengerImage.setBounds(720, 210, 300, 370);
 
+        ImageIcon icon = loadImage(
+                "src/main/java/icons/emp.png",
+                "/icons/emp.png"
+        );
 
-        setSize(900, 600);
-        setLocation(300, 150);
+        if (icon != null) {
+            Image scaled = icon.getImage().getScaledInstance(
+                    250, 350, Image.SCALE_SMOOTH
+            );
+            passengerImage.setIcon(new ImageIcon(scaled));
+        }
+
+        background.add(passengerImage);
+
         setVisible(true);
     }
 
-    public void actionPerformed(ActionEvent ae) {
-        String name = tfname.getText();
-        String nationality = tfnationality.getText();
-        String phone = tfphone.getText();
-        String address = tfaddress.getText();
-        String aadhar = tfaadhar.getText();
-        String gender = null;
+    private void addLabel(JPanel panel, String text, int x, int y) {
 
-        if (rbmale.isSelected()){
+        JLabel label = new JLabel(text);
+        label.setBounds(x, y, 180, 35);
+        label.setFont(new Font("Arial", Font.BOLD, 17));
+        label.setForeground(new Color(8, 39, 83));
+        panel.add(label);
+    }
+
+    private JTextField addField(JPanel panel, int x, int y) {
+
+        JTextField field = new JTextField();
+        field.setBounds(x, y, 300, 38);
+        field.setFont(new Font("Arial", Font.PLAIN, 16));
+        field.setForeground(new Color(25, 40, 60));
+        field.setBackground(Color.WHITE);
+        field.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(
+                                new Color(160, 185, 215), 1
+                        ),
+                        BorderFactory.createEmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        panel.add(field);
+        return field;
+    }
+
+    private void styleRadio(JRadioButton radio) {
+
+        radio.setFont(new Font("Arial", Font.BOLD, 15));
+        radio.setForeground(new Color(8, 39, 83));
+        radio.setOpaque(false);
+        radio.setFocusPainted(false);
+    }
+
+    private ImageIcon loadImage(String filePath, String resourcePath) {
+
+        File file = new File(filePath);
+
+        if (file.exists()) {
+            return new ImageIcon(file.getAbsolutePath());
+        }
+
+        java.net.URL url = getClass().getResource(resourcePath);
+
+        if (url != null) {
+            return new ImageIcon(url);
+        }
+
+        return null;
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent ae) {
+
+        String name = tfname.getText().trim();
+        String nationality = tfnationality.getText().trim();
+        String phone = tfphone.getText().trim();
+        String address = tfaddress.getText().trim();
+        String aadhar = tfaadhar.getText().trim();
+
+        String gender = "";
+
+        if (rbmale.isSelected()) {
             gender = "Male";
-        }else{
+        } else if (rbfemale.isSelected()) {
             gender = "Female";
         }
-        try{
-            conn conn = new conn();
-            String query = "insert into passenger values('"+name+"', '"+nationality+"', '"+phone+"', '"+address+"', '"+aadhar+"', '"+gender+"') ";
 
-            conn.s.executeUpdate(query);
+        // Validation
+        if (name.isEmpty() || nationality.isEmpty()
+                || phone.isEmpty() || address.isEmpty()
+                || aadhar.isEmpty() || gender.isEmpty()) {
 
-            JOptionPane.showMessageDialog(null, "Customer Details Added Successfully");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please fill all fields and select gender."
+            );
+            return;
+        }
 
-            setVisible(false);
-        }catch (Exception e){
+        try {
+
+            conn c = new conn();
+
+            // Existing passenger table structure
+            String query = "INSERT INTO passenger VALUES ('"
+                    + name + "', '"
+                    + nationality + "', '"
+                    + phone + "', '"
+                    + address + "', '"
+                    + aadhar + "', '"
+                    + gender + "')";
+
+            c.s.executeUpdate(query);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Passenger Details Added Successfully!"
+            );
+
+            dispose();
+
+        } catch (Exception e) {
+
             e.printStackTrace();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to save passenger details.\n"
+                            + "Please check database connection."
+            );
         }
     }
 
+    // Air India matching background
+    class BackgroundPanel extends JPanel {
 
-    public static void main(String[]args){
-        new AddCustomer();
+        @Override
+        protected void paintComponent(Graphics g) {
+
+            super.paintComponent(g);
+
+            Graphics2D g2 = (Graphics2D) g.create();
+
+            // Sky blue gradient
+            GradientPaint sky = new GradientPaint(
+                    0, 0,
+                    new Color(225, 239, 255),
+                    0, getHeight(),
+                    new Color(150, 195, 240)
+            );
+
+            g2.setPaint(sky);
+            g2.fillRect(0, 0, getWidth(), getHeight());
+
+            // Bottom navy wave area
+            g2.setColor(new Color(8, 39, 83));
+            g2.fillRect(
+                    0,
+                    getHeight() - 18,
+                    getWidth(),
+                    18
+            );
+
+            // Orange-red accent line
+            g2.setColor(new Color(235, 90, 35));
+            g2.fillRect(
+                    0,
+                    getHeight() - 23,
+                    getWidth(),
+                    5
+            );
+
+            g2.dispose();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> new AddCustomer());
     }
 }

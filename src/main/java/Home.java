@@ -1,84 +1,269 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.sql.*;
 
-public class Home extends JFrame implements ActionListener{
+public class Home extends JFrame implements ActionListener {
 
+    BackgroundPanel background;
 
-    public Home(){
-        setLayout(null);
-        ImageIcon i1 = new ImageIcon("C:/Users/Victous/IdeaProjects/AirlineManagementSystem/src/main/java/icons/front.jpg");
+    JButton bookTicket;
+    JButton journeyDetails;
+    JButton passengerDetails;
+    JButton flightInformation;
+    JButton ticketCancel;
 
-        JLabel image = new JLabel(i1);
-        image.setBounds(0, 0, 1600, 800);
-        add(image);
+    public Home() {
 
-        JLabel heading = new JLabel("AIR INDIA WELCOMES YOU");
-        heading.setBounds(500, 40, 1000, 40);
-        heading.setForeground(Color.BLUE);
-        heading.setFont(new Font("Tahoma", Font.PLAIN, 36));
-        image.add(heading);
+        setTitle("Airline Reservation System");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // ================= HOME BACKGROUND =================
+
+        ImageIcon icon = new ImageIcon(
+                "src/main/java/icons/home.jpg"
+        );
+
+        background = new BackgroundPanel(icon.getImage());
+        background.setLayout(null);
+
+        // ================= HOME BUTTONS =================
+
+        bookTicket = createButton("Book Ticket");
+        journeyDetails = createButton("Journey Details");
+        passengerDetails = createButton("Passenger Details");
+        flightInformation = createButton("Flight Information");
+        ticketCancel = createButton("Ticket Cancel");
+
+        background.add(bookTicket);
+        background.add(journeyDetails);
+        background.add(passengerDetails);
+        background.add(flightInformation);
+        background.add(ticketCancel);
+
+        // ================= SET BACKGROUND =================
+
+        setContentPane(background);
+
+        // ================= MENU BAR =================
 
         JMenuBar menuBar = new JMenuBar();
-        setJMenuBar(menuBar);
 
+        // Details Menu
         JMenu details = new JMenu("Details");
         menuBar.add(details);
 
-        JMenuItem flightDetails =new JMenuItem("Flight Details");
-        flightDetails.addActionListener(this);
-        details.add(flightDetails);
+        addMenuItem(details, "Flight Details");
+        addMenuItem(details, "Add Customer Details");
+        addMenuItem(details, "Book Flight");
+        addMenuItem(details, "Journey Details");
+        addMenuItem(details, "Ticket Cancel");
+        addMenuItem(details, "Find PNR");
 
-        JMenuItem customerDetails =new JMenuItem("Add Customer Details");
-        customerDetails.addActionListener(this);
-        details.add(customerDetails);
-
-        JMenuItem bookFlight =new JMenuItem("Book Flight");
-        bookFlight.addActionListener(this);
-        details.add(bookFlight);
-
-        JMenuItem journeyDetails =new JMenuItem("Journey Details");
-        journeyDetails.addActionListener(this);
-        details.add(journeyDetails);
-
-        JMenuItem ticketCancelation =new JMenuItem("Cancel Ticket");
-        ticketCancelation.addActionListener(this);
-        details.add(ticketCancelation);
-
-        JMenuItem ticket =new JMenu("Ticket");
+        // Ticket Menu
+        JMenu ticket = new JMenu("Ticket");
         menuBar.add(ticket);
 
+        addMenuItem(ticket, "Boarding Pass");
 
-        JMenuItem boardingPass =new JMenuItem("Boarding Pass");
-        boardingPass.addActionListener(this);
-        ticket.add(boardingPass);
+        setJMenuBar(menuBar);
 
+        // ================= WINDOW =================
 
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setVisible(true);
+
+        updateButtonPositions();
+
+        // Resize hone par buttons ki position update hogi
+        background.addComponentListener(new ComponentAdapter() {
+
+            @Override
+            public void componentResized(ComponentEvent e) {
+                updateButtonPositions();
+            }
+        });
     }
 
+    // ================= CREATE BUTTON =================
 
-    public void actionPerformed(ActionEvent ae) {
-        String text = ae.getActionCommand();
+    private JButton createButton(String command) {
 
-        if(text.equals("Add Customer Details")){
-            new AddCustomer();
-        }else if(text.equals("Flight Details")){
-            new FlightInfo();
-        }else if(text.equals("Book Flight")){
-            new BookFlight();
-        }else if (text.equals("Journey Details")){
-            new JourneyDetails();
-        }else if(text.equals("Cancel Ticket")){
-            new Cancel();
-        }else if (text.equals("Boarding Pass")){
-            new BoardingPass();
+        JButton button = new JButton();
+
+        button.setActionCommand(command);
+
+        button.setOpaque(false);
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+
+        button.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+
+        button.setToolTipText(command);
+
+        button.addActionListener(this);
+
+        return button;
+    }
+
+    // ================= MENU ITEM =================
+
+    private void addMenuItem(JMenu menu, String text) {
+
+        JMenuItem item = new JMenuItem(text);
+
+        item.addActionListener(this);
+
+        menu.add(item);
+    }
+
+    // ================= BUTTON POSITIONS =================
+
+    private void updateButtonPositions() {
+
+        int width = background.getWidth();
+        int height = background.getHeight();
+
+        if (width <= 0 || height <= 0) {
+            return;
         }
 
+        int buttonY = (int) (height * 0.84);
+        int buttonHeight = (int) (height * 0.14);
+        int buttonWidth = width / 5;
+
+        bookTicket.setBounds(
+                0,
+                buttonY,
+                buttonWidth,
+                buttonHeight
+        );
+
+        journeyDetails.setBounds(
+                buttonWidth,
+                buttonY,
+                buttonWidth,
+                buttonHeight
+        );
+
+        passengerDetails.setBounds(
+                buttonWidth * 2,
+                buttonY,
+                buttonWidth,
+                buttonHeight
+        );
+
+        flightInformation.setBounds(
+                buttonWidth * 3,
+                buttonY,
+                buttonWidth,
+                buttonHeight
+        );
+
+        ticketCancel.setBounds(
+                buttonWidth * 4,
+                buttonY,
+                width - (buttonWidth * 4),
+                buttonHeight
+        );
+
+        background.repaint();
     }
-    public static void main (String[] args){
-        new Home();
+
+    // ================= ACTIONS =================
+
+    @Override
+    public void actionPerformed(ActionEvent ae) {
+
+        String text = ae.getActionCommand();
+
+        // Book Ticket
+        if (text.equals("Book Ticket")
+                || text.equals("Book Flight")) {
+
+            new BookFlight();
+        }
+
+        // Journey Details
+        else if (text.equals("Journey Details")
+                || text.equals("Manage Booking")) {
+
+            new JourneyDetails();
+        }
+
+        // Passenger Details
+        else if (text.equals("Passenger Details")
+                || text.equals("Add Customer Details")) {
+
+            new AddCustomer();
+        }
+
+        // Flight Information
+        else if (text.equals("Flight Information")
+                || text.equals("Flight Details")) {
+
+            new FlightInfo();
+        }
+
+        // Ticket Cancel
+        else if (text.equals("Ticket Cancel")
+                || text.equals("Cancel Ticket")
+                || text.equals("Ticket Details")) {
+
+            new Cancel();
+        }
+
+        // Find PNR
+        else if (text.equals("Find PNR")) {
+
+            new FindPNR(this);
+
+            // Home ko hide nahi karna
+        }
+
+        // Boarding Pass
+        else if (text.equals("Boarding Pass")) {
+
+            new BoardingPass();
+        }
+    }
+
+    // ================= BACKGROUND PANEL =================
+
+    class BackgroundPanel extends JPanel {
+
+        Image image;
+
+        BackgroundPanel(Image image) {
+            this.image = image;
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+
+            super.paintComponent(g);
+
+            if (image != null) {
+
+                g.drawImage(
+                        image,
+                        0,
+                        0,
+                        getWidth(),
+                        getHeight(),
+                        this
+                );
+            }
+        }
+    }
+
+    // ================= MAIN =================
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> new Home());
     }
 }
